@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Fitness</title>
+   <style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: -apple-system, sans-serif;
+}
+:root {
+     
+    --bg-color: #000;
+    --snd-bg-color: #111 ;
+    --text-color: #fff;
+    --main-color: #45ff64;
+}
+body
+{
+    background-color: var(--snd-bg-color);
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.4s ease;
+}
+
+.page-loader.loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-box {
+  text-align: center;
+  padding: 30px 35px;
+  border: 1px solid var(--bg-color);
+  border-radius: 18px;
+  background: rgba(17, 17, 17, 0.95);
+  box-shadow: 2px 2px 4px var(--main-color);
+}
+
+.loader-spinner {
+  width: 80px;
+  height: 80px;
+  border: 6px solid var(--snd-bg-color);
+  border-top-color: var(--main-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+.loader-text span {
+  display: block;
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.loader-text p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.heading
+{
+    background-color: var(--main-color);
+    border: solid var(--bg-color) 4px;
+    -webkit-text-fill-color: var(--bg-color);
+    border-radius: 24px;
+    padding: 14px;
+    text-align: center;
+    max-width: 90vw;
+    margin: 28px auto 0;
+    padding: 1rem;
+}
+.gallery
+{
+    background-color: var(--snd-bg-color);
+    text-align: center;
+    color: var(--text-color);
+}
+.gallery h1
+{
+    padding: 18px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+.gallery h1:hover
+{
+    transform: scale(1.1);
+}
+
+.display
+{
+display: flex;
+    justify-content: center;
+    align-items: stretch;
+    padding: 20px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card
+{
+ 
+    background-color: var(--bg-color);
+    border-radius: 20px;
+    min-height: 380px;
+    height: auto;
+    flex: 1 1 300px;
+    max-width: 350px;
+    margin: 5px;
+    min-height: 380px;
+    transition:0.4s;
+}
+.card:hover
+{
+    box-shadow: 2px 2px 4px var(--main-color);
+    transform: translatey(-8px);
+       
+}
+.card p
+{
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 20px;
+    padding: 15px 22px 22px;
+    margin-top: 0px;
+    margin-bottom: 10px;
+    letter-spacing: 0.25px;
+    line-height: 1.8;
+}
+.card h2
+{
+    color: var(--main-color);
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+.card img
+{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px 20px 0 0;
+}
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+footer{
+  background: var(--snd-bg-color);
+  color: var(--text-color);
+  height: 600px;
+  box-shadow: 
+    inset 20 20 80px var(--bg-color),
+    20 50px 80px var(--main-color),
+    20 20 80px var(--text-color),
+    0 10px 30px rgba(0,0,0,0.5),
+    0 4px 15px rgba(69, 255, 100, 0.3);
+}
+
+.contact {
+  padding: 20px;
+  text-align: center;
+}
+
+.contact h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.contact p {
+  color: var(--main-color);
+  font-size: 16px;
+  margin-bottom: 40px;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+/* LEFT SIDE */
+.contact-info {
+  flex: 1 1 40%;
+  min-width: 300px;
+  margin-left: 0;
+}
+
+.box {
+  display: flex;
+  margin-bottom: 25px;
+}
+
+.box i {
+  font-size: 20px;
+  color: var(--main-color);
+  margin-right: 15px;
+}
+
+.box h3 {
+  margin-bottom: 5px;
+}
+
+/* SOCIAL */
+.social {
+  margin-top: 20px;
+}
+
+.social a {
+  color: var(--main-color);
+  margin-right: 15px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  color: #000;
+}
+
+/* RIGHT SIDE FORM */
+.contact-form {
+  flex: 1 1 55%;
+  background: var(--snd-bg-color);
+  padding: 30px;
+  border-radius: 10px;
+  min-width: 300px;
+}
+
+.contact-form h2 {
+  margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid #333;
+  color: var(--text-color);
+  outline: none;
+}
+
+.contact-form textarea {
+  height: 100px;
+}
+
+.contact-form button {
+  background: #111;
+  border: 2px solid #000;
+  padding: 10px 20px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #000;
+  color: #ccc;
+}
+
+/* RESPONSIVE MEDIA QUERIES */
+@media screen and (max-width: 768px) {
+  .heading {
+    max-width: 95vw;
+    margin: 20px auto 0;
+    font-size: 1.8rem;
+  }
+
+  .display {
+    padding: 10px;
+    gap: 15px;
+  }
+
+  .card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    min-height: 300px;
+  }
+
+  .card img {
+    height: 150px;
+  }
+
+  .card h2 {
+    font-size: 22px;
+  }
+
+  .card p {
+    font-size: 16px;
+    font-family: 'Dancing Script', cursive;
+    padding: 12px 18px 18px;
+  }
+
+  .contact {
+    padding: 15px;
+  }
+
+  .contact h1 {
+    font-size: 2.2rem;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  .contact-info,
+  .contact-form {
+    flex: 1 1 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .contact-form {
+    padding: 25px 20px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 12px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+
+  footer {
+    height: auto;
+    min-height: 600px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .heading {
+    border-width: 3px;
+    padding: 12px;
+    font-size: 1.5rem;
+  }
+
+  .gallery h1 {
+    padding: 12px;
+    font-size: 1.6rem;
+  }
+
+  .card h2 {
+    font-size: 20px;
+  }
+
+  .card img {
+    height: 120px;
+  }
+
+  .contact h1 {
+    font-size: 1.8rem;
+  }
+
+  .box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .contact-form button {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media screen and (min-width: 769px) {
+  .gallery {
+    padding: 0 5%;
+  }
+}
+
+  </style>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="page-loader">
+  <div class="loader-box">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">
+      <span>GALLERY</span>
+      <p>Loading your training zone...</p>
+    </div>
+  </div>
+</div>
+
+    <main>
+          
+
+         <!-- OUR SERVICES SECTION CODE -->
+         <div class="heading">
+            <h1>GALLERY</h1>
+         </div>
+        <section id="gallery" class="gallery">
+            <div class="display">
+            <div class="card">
+                <img src="./images/chest.webp" alt="Chest-Image">
+                <h2>CHEST</h2>
+                <p>
+                    Chest exercises in the gym help build strength and muscle size in your upper body, especially targeting the pectoral muscles.  
+                </p>
+            </div>
+            <div class="card">
+                <img src="./images/tricep.avif" alt="Tricep-Image">
+                <h2>TRICEP</h2>
+                <p>
+                    Tricep exercises in the gym help strengthen and shape the back of your upper arms, making them look more defined and powerful. 
+                </p>
+            </div>
+            <div class="card">
+                <img src="./images/back.webp" alt="Physical Fitness-Image">
+                <h2>BACK</h2>
+                <p>
+                    Back exercises in the gym strengthen muscles like the lats, traps, and lower back, helping you build a strong and wide upper body. 
+                </p>
+            </div>
+            </div>
+
+
+            <div class="display">
+            <div class="card">
+                <img src="./images/bicep.webp" alt="Bicep-Image">
+                <h2>BICEP</h2>
+                <p>
+                    Bicep exercises in the gym help build strength and size in the front of your upper arms, giving them a more defined look. 
+                </p>
+            </div>
+            <div class="card">
+                <img src="./images/legs.jpg" alt="Weight Gain-Image">
+                <h2>LEG</h2>
+                <p>
+                    Leg exercises in the gym strengthen major muscles like the quadriceps, hamstrings, and calves, building a solid lower body foundation.               
+                   </p>
+            </div>
+            <div class="card">
+                <img src="./IMAGES/weight lifting-images.avif" alt="Weight Lifting-Image">
+                <h2>WEIGHT LIFTING</h2>
+                <p>
+                    Weight lifting exercises in the gym help build muscle strength, size, and overall body power through controlled resistance training.  
+                </p>
+            </div>
+            </div>
+
+             <div class="display">
+            <div class="card">
+                <img src="./IMAGES/cardio-images.jpg" alt="cardio-Image">
+                <h2>CARDIO</h2> 
+                <p>
+                    Cardio exercises in the gym improve heart health and increase overall stamina by keeping your body in constant motion. 
+                </p> 
+            </div>
+            <div class="card">
+                <img src="./images/arms.webp" alt="Running-Image"   >
+                <h2>ARMS</h2>   
+                <p>
+                    Arm exercises in the gym focus on strengthening both the biceps and triceps for balanced upper body development.  
+                </p>
+            </div>
+            <div class="card">
+                <img src="./images/shoulder.jpg" alt="Shoulder-Image">
+                <h2>SHOULDER</h2>  
+                <p>
+                    Shoulder exercises in the gym strengthen the deltoid muscles, helping to build wider and more defined shoulders.  
+                </p>
+            </div>
+             </div>
+        </section>
+
+
+      <footer>
+        <section class="contact">
+  <h1>Contact Us</h1>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+
+  <div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="contact-info">
+
+      <div class="box">
+        <i class="fa fa-map-marker-alt"></i>
+        <div>
+          <h3>Address</h3>
+          <p>402871 Sugar Camp Road,<br>Owatonna Minnesota,<br>55025080</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <i class="fa fa-phone"></i>
+        <div>
+          <h3>Phone</h3>
+          <p>0330-8133788</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <i class="fa fa-envelope"></i>
+        <div>
+          <h3>Email</h3>
+          <p>example@email.com</p>
+        </div>
+      </div>
+
+      <!-- SOCIAL LINKS -->
+      <div class="social">
+        <h3>Connect with us</h3>
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="contact-form">
+      <h2>Send Message</h2>
+
+      <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Type your Message..." required></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+      </footer>
+    </main>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    var loader = document.querySelector('.page-loader');
+    if (loader) loader.style.display = 'none';
+  }, 2000);
+});
+
+</script>
+ </body>
+</html>
+ 
+
+
+
+

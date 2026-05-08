@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Fitness - Gym Activities & Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+
+:root {
+     
+    --bg-color: #000;
+    --snd-bg-color: #111 ;
+    --text-color: #fff;
+    --main-color: #45ff64;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Rubik', Arial, sans-serif;
+    background: linear-gradient(135deg, var(--bg-color) 0%, var(--snd-bg-color) 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    line-height: 1.6;
+    position: relative;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, var(--snd-bg-color) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--snd-bg-color) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.4s ease;
+}
+
+.page-loader.loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-box {
+  text-align: center;
+  padding: 30px 35px;
+  border: 1px solid var(--bg-color);
+  border-radius: 18px;
+  background: rgba(17, 17, 17, 0.95);
+  box-shadow: 2px 2px 4px var(--main-color);
+}
+
+.loader-spinner {
+  width: 80px;
+  height: 80px;
+  border: 6px solid var(--snd-bg-color);
+  border-top-color: var(--main-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+.loader-text span {
+  display: block;
+  color: var(--text-color);
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.loader-text p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+.services
+{
+    font-size: 20px;
+    font-weight: bold;
+    background-color: var(--main-color);
+    -webkit-text-fill-color: var(--bg-color);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    margin-left: 80px;
+    margin-right: 80px;
+    text-align: center;
+}
+
+.container {
+    width: min(1160px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+ 
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-bottom: 80px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.card {
+    background: linear-gradient(135deg, var(--bg-color), var(--snd-bg-color));
+    border-radius: 20px;
+    overflow: hidden;
+    transition:0.3s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform:translateY(-10px);
+    border-color: var(--accent-gold);
+    box-shadow: 2px 2px 4px var(--main-color);
+}
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--bg-color), var(--snd-bg-color));
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.12);
+    filter: brightness(1.15) saturate(1.1);
+}
+
+.card h3 {
+    margin: 0;
+    padding: 22px 20px;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: linear-gradient 135deg, var(--snd-bg-color), var(--snd-bg-color);
+    color: var(--text-color);
+    font-weight: 700;
+    border-bottom: 2px solid var(--snd-bg-color);
+    position: relative;
+}
+
+.card h3::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose));
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card:hover h3::after {
+    width: 100%;
+}
+
+.card-description {
+    flex: 1;
+    padding: 24px 20px;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    background: linear-gradient(135deg, var(--snd-bg-color), var(--snd-bg-color));
+    position: relative;
+    font-weight: 400;
+}
+
+.card-description::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--snd-bg-color), transparent);
+}
+
+.card:hover .card-description {
+    background: linear-gradient(135deg, var(--snd-bg-color), var(--snd-bg-color));
+    color: var(--text-color);
+}
+
+.about-section{
+    background-color: var(--bg-color);
+    padding: 72px 56px;
+    margin-bottom: 72px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.about-section::before,
+.testimonials-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--snd-bg-color), transparent);
+}
+
+.about-section h2,
+.testimonials-section h2 {
+    margin: 0 0 28px;
+    font-size: 2.4rem;
+    color: var(--text-color);
+    letter-spacing: 0.05em;
+    font-weight: 800;
+}
+
+.about-section p,
+.feature-item p,
+.testimonial-text,
+.footer-section p {
+    color: var(--text-color);
+}
+
+.features-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.feature-item {
+    background: rgba(32, 32, 32, 0.6);
+    border: 1px solid var(--snd-bg-color);
+    border-radius: 18px;
+    padding: 32px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--snd-bg-color);
+}
+
+.feature-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 2px 2px 4px var(--main-color);
+}
+
+.feature-item h3 {
+    margin-top: 20px;
+    margin-bottom: 12px;
+    font-size: 1.15rem;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.testimonials-grid {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.testimonial-card {
+    background: var(--snd-bg-color);
+    border: 1px solid var(--snd-bg-color);
+    border-radius: 20px;
+    padding: 36px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-gold);
+    box-shadow: 2px 2px 4px var(--main-color);
+}
+.testimonials-section h2
+{
+    margin-top: 58px;
+    margin-bottom: 12px;
+    color: var(--text-color);
+ 
+}
+
+.stars {
+    color: gold;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+}
+
+.testimonial-text {
+    font-size: 0.98rem;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-style: italic;
+    color: var(--text-color);
+    font-weight: 400;
+}
+
+.testimonial-author {
+    color: var(--text-color);
+    font-weight: 700;
+    margin-top: auto;
+    font-size: 1rem;
+}
+
+footer {
+    background-color: var(--bg-color);
+    padding: 64px 0 32px;
+}
+
+.footer-content {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    margin-bottom: 48px;
+}
+
+.footer-section h3 {
+    color: var(--main-color);
+    font-size: 1.15rem;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.footer-section p {
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.footer-section a {
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.footer-section a:hover {
+    color: var(--text-color);
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.social-links a {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-gold);
+    background-color: var(--text-color);
+    color: var(--text-color);
+    font-size: 1.2em;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.social-links a:hover {
+    background: var(--accent-gold);
+    color: var(--text-color);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px var(--snd-bg-color);
+}
+
+.social-links a.facebook { color: #1877f2; }
+.social-links a.instagram { color: #e4405f; }
+.social-links a.linkedin { color: #0077b5; }
+.social-links a.youtube { color: #ff0000; }
+
+.footer-bottom {
+    text-align: center;
+    color: var(--text-color);
+    font-size: 0.92rem;
+    border-top: 1px solid var(--snd-bg-color);
+    padding-top: 28px;
+}
+
+.footer-bottom p {
+    margin: 6px 0;
+    font-weight: 400;
+}
+
+.contact-btn {
+    display: inline-flex;
+    margin-top: 20px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 600px;
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(20, 20, 20, 0.98));
+    border: 1.5px solid var(--accent-gold);
+    border-radius: 28px;
+    padding: 48px;
+    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7);
+    position: relative;
+    animation: slideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+    border-radius: 28px 28px 0 0;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    gap: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.9rem;
+    color: var(--text-color);
+    font-weight: 800;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    transform: rotate(90deg);
+    color: var(--text-color);
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(32, 32, 32, 0.6);
+    border: 1.5px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+    color: var(--text-color);
+    transition: var(--transition);
+    font-weight: 400;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    background: rgba(32, 32, 32, 0.9);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.modal-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.modal-btn {
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.9rem;
+}
+
+.modal-btn.primary {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose));
+    color: var(--text-color);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+}
+
+.modal-btn.primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(212, 175, 55, 0.35);
+}
+
+.modal-btn.secondary {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--text-color);
+    border: 1.5px solid var(--accent-gold);
+}
+
+.modal-btn.secondary:hover {
+    background: rgba(212, 175, 55, 0.2);
+    transform: translateY(-3px);
+}
+
+@media (max-width: 1024px) {
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .features-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-section,
+    .testimonials-section {
+        padding: 56px 40px;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 100px 0 60px;
+    }
+
+    .hero-title {
+        font-size: 2.4rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .features-list {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section,
+    .testimonials-section,
+    .modal-content {
+        padding: 40px 28px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .modal-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        padding: 80px 0 48px;
+    }
+
+    .section-tag {
+        margin-bottom: 20px;
+    }
+
+    .hero-title {
+        font-size: 1.9rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .card {
+        border-radius: 16px;
+    }
+
+    .about-section,
+    .testimonials-section {
+        padding: 32px 20px;
+    }
+}
+
+</style>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="page-loader">
+  <div class="loader-box">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">
+      <span>SERVICES</span>
+      <p>Loading your training zone...</p>
+    </div>
+  </div>
+</div>
+ 
+
+
+
+    <div class="services">
+        <h1>PRIME FITNESS - SERVICES</h1>
+    </div>
+
+<main id="activities" class="container">
+    <div class="card-container">
+        <!-- Cycling Card -->
+        <div class="card" onclick="window.location.href='cycling.html'">
+            <div class="card-image-wrapper">
+                <img src="1.jpg" alt="Cycling Exercise">
+            </div>
+            <h3>🚴 Cycling</h3>
+            <div class="card-description">Pedal your way to fitness with our premium stationary bikes. Build leg strength, boost cardiovascular endurance, and burn calories efficiently.</div>
+        </div>
+
+        <!-- Swimming Card -->
+        <div class="card" onclick="window.location.href='swimming.html'">
+            <div class="card-image-wrapper">
+                <img src="3.jpg" alt="Swimming">
+            </div>
+            <h3>🏊 Swimming</h3>
+            <div class="card-description">Full-body workout that strengthens muscles while being gentle on joints. Dive into our Olympic-sized pools and experience ultimate wellness.</div>
+        </div>
+
+        <!-- Sports Card -->
+        <div class="card" onclick="window.location.href='sports.html'">
+            <div class="card-image-wrapper">
+                <img src="2.jpg" alt="Sports Activities">
+            </div>
+            <h3>⚽ Sports</h3>
+            <div class="card-description">Engage in diverse sports programs designed to build strength and agility. From basketball to racquetball, find your passion and stay active.</div>
+        </div>
+
+        <!-- Exercise Card -->
+        <div class="card" onclick="window.location.href='exercise.html'">
+            <div class="card-image-wrapper">
+                <img src="4.jpg" alt="Group Exercise">
+            </div>
+            <h3>💪 Exercise</h3>
+            <div class="card-description">Group fitness classes combining cardio and strength training. Expert instructors guide you through dynamic workouts for maximum results.</div>
+        </div>
+
+        <!-- Membership Card -->
+        <div class="card" onclick="window.location.href='membership.html'">
+            <div class="card-image-wrapper">
+                <img src="5.jpg" alt="Membership Plans">
+            </div>
+            <h3>🎟️ Membership</h3>
+            <div class="card-description">Flexible membership plans tailored to your fitness goals. Enjoy 24/7 access to state-of-the-art facilities and exclusive member benefits.</div>
+        </div>
+
+        <!-- Spa & Salon Card -->
+        <div class="card" onclick="window.location.href='spa.html'">
+            <div class="card-image-wrapper">
+                <img src="6.jpg" alt="Spa & Wellness">
+            </div>
+            <h3>🧖 Salon & Spa</h3>
+            <div class="card-description">Relax and rejuvenate after your workout. Enjoy premium massage therapy, sauna services, and professional salon treatments for complete wellness.</div>
+        </div>
+    </div>
+</div>
+
+<!-- About Section -->
+<section id="about" class="about-section container">
+    <h2>💪 About Prime Fitness</h2>
+    <p>Welcome to <strong>Prime Fitness</strong>, your ultimate destination for comprehensive health and wellness. We're dedicated to transforming lives through world-class facilities, expert instruction, and a supportive community. Whether you're a fitness beginner or an advanced athlete, Prime Fitness has everything you need to achieve your goals.</p>
+    <p>With state-of-the-art equipment, certified trainers, and diverse programs, we make fitness accessible and enjoyable for everyone. Our mission is to inspire and empower our members to become the best versions of themselves.</p>
+
+    <div class="features-list">
+        <div class="feature-item">
+            <h3>🏆 Expert Trainers</h3>
+            <p>Certified professionals ready to guide your fitness journey</p>
+        </div>
+        <div class="feature-item">
+            <h3>🎯 Diverse Programs</h3>
+            <p>Classes for every fitness level and interest</p>
+        </div>
+        <div class="feature-item">
+            <h3>🏢 Modern Facilities</h3>
+            <p>State-of-the-art equipment and clean amenities</p>
+        </div>
+        <div class="feature-item">
+            <h3>👥 Community Support</h3>
+            <p>Join thousands of members pursuing wellness</p>
+        </div>
+        <div class="feature-item">
+            <h3>🕐 24/7 Access</h3>
+            <p>Elite members enjoy round-the-clock access</p>
+        </div>
+        <div class="feature-item">
+            <h3>💼 Personal Training</h3>
+            <p>One-on-one coaching tailored to your goals</p>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<section id="testimonials" class="testimonials-section">
+    <h2>⭐ Member Success Stories</h2>
+    <div class="testimonials-grid">
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Prime Fitness completely transformed my fitness journey! The trainers are incredible and the community is so supportive. I've achieved results I never thought possible!"</p>
+            <div class="testimonial-author">— Raj Kumar</div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Best gym experience ever! Amazing facilities, clean environment, and classes that actually keep me motivated. Worth every penny!"</p>
+            <div class="testimonial-author">— Priya Singh</div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"I tried many gyms before, but Prime Fitness is on another level. The personal training sessions changed my entire approach to fitness. Highly recommend!"</p>
+            <div class="testimonial-author">— Arjun Patel</div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Fantastic gym! The swimming pool is Olympic-size, the cycling classes are energetic, and the spa is perfect for recovery. Everything I need in one place!"</p>
+            <div class="testimonial-author">— Neha Sharma</div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"As a busy professional, I love the flexible hours and variety of classes. Prime Fitness keeps me committed to my health goals!"</p>
+            <div class="testimonial-author">— Vikram Desai</div>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Prime Fitness isn't just a gym, it's a lifestyle! The membership plans are affordable and the results speak for themselves. Join today!"</p>
+            <div class="testimonial-author">— Anjali Reddy</div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>🏋️ Prime Fitness</h3>
+            <p>Your premium destination for fitness, wellness, and personal transformation. Join thousands of members achieving their goals every day.</p>
+            <button class="contact-btn" onclick="openContactModal()">📞 Get in Touch</button>
+        </div>
+        <div class="footer-section">
+            <h3>📍 Location & Hours</h3>
+            <p><strong>Address:</strong> 123 Fitness Lane, Sports City, SC 45678</p>
+            <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+            <p><strong>Email:</strong> info@primefitness.com</p>
+            <p><strong>Hours:</strong> Mon-Fri 6AM-10PM, Sat-Sun 8AM-8PM</p>
+        </div>
+        <div class="footer-section">
+            <h3>🔗 Quick Links</h3>
+            <p><a href="#membership">Membership Plans</a></p>
+            <p><a href="#classes">Our Classes</a></p>
+            <p><a href="#trainers">Expert Trainers</a></p>
+            <p><a href="#contact" onclick="openContactModal()">Contact Us</a></p>
+        </div>
+        <div class="footer-section">
+            <h3>📱 Follow Us</h3>
+            <p>Connect with our community on social media:</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/" target="_blank" title="Facebook" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" title="Instagram" class="instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/" target="_blank" title="LinkedIn" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.youtube.com/" target="_blank" title="YouTube" class="youtube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.85em;">Subscribe to our newsletter for fitness tips and exclusive offers!</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Prime Fitness. All rights reserved.</p>
+        <p>Transforming Lives Through Fitness | Your Prime Fitness Journey Starts Here 💪</p>
+    </div>
+</footer>
+
+<!-- Contact Modal -->
+<div id="contactModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header">
+            <h2>Contact Prime Fitness</h2>
+            <button class="close-btn" onclick="closeContactModal()">×</button>
+        </div>
+        <form id="contactForm" onsubmit="handleContactSubmit(event)">
+            <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input type="text" id="contactName" required>
+            </div>
+            <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="contactPhone">Phone</label>
+                <input type="tel" id="contactPhone" required>
+            </div>
+            <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" style="width: 100%; padding: 12px; border: 2px solid var(--main-color); border-radius: 8px; background: rgba(69, 255, 100, 0.05); color: var(--text-color); font-family: inherit; resize: vertical; min-height: 120px;" required></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button type="button" class="modal-btn secondary" onclick="closeContactModal()">Cancel</button>
+                <button type="submit" class="modal-btn primary">Send Message</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script>
+    // Contact Modal Functions
+    function openContactModal() {
+        document.getElementById('contactModal').classList.add('active');
+    }
+
+    function closeContactModal() {
+        document.getElementById('contactModal').classList.remove('active');
+        document.getElementById('contactForm')?.reset();
+    }
+
+    function handleContactSubmit(event) {
+        event.preventDefault();
+        const name = document.getElementById('contactName').value;
+        alert(`✓ Thank you, ${name}! We've received your message and will contact you soon.`);
+        closeContactModal();
+    }
+
+    window.onclick = function(event) {
+        const contactModal = document.getElementById('contactModal');
+        if (event.target === contactModal) {
+            closeContactModal();
+        }
+    }
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    var loader = document.querySelector('.page-loader');
+    if (loader) loader.style.display = 'none';
+  }, 2000);
+});
+
+</script>
+
+</body>
+</html>
+
+
+
+

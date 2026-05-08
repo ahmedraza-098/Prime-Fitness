@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOGIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      background: var(--snd-bg-color);
+      overflow-x: hidden;
+    }
+       :root {
+     
+    --bg-color: #000;
+    --snd-bg-color: #111 ;
+    --text-color: #fff;
+    --main-color: #45ff64;
+}
+
+    .page {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.05fr) minmax(360px, 0.95fr);
+      min-height: 100vh;
+      gap: 2rem;
+      align-items: stretch;
+      padding: 2rem;
+    }
+
+    .left-panel,
+    .right-panel {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      min-height: 660px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left-panel {
+      background: linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.8)),
+                  url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2.5rem;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: #fff;
+      z-index: 2;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .logo-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: #fff;
+    }
+
+    .logo-text h1 {
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.1rem;
+    }
+
+    .logo-text p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .hero-copy {
+      max-width: 360px;
+      color: #fff;
+      z-index: 1;
+    }
+
+    .hero-copy h2 {
+      font-size: clamp(3rem, 5vw, 4.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-copy h2 .accent {
+      color: var(--main-color);
+    }
+
+    .hero-copy p {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      max-width: 310px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .info-dot {
+      width: 12px;
+      height: 12px;
+      min-width: 12px;
+      border-radius: 50%;
+      background: var(--main-color);
+    }
+
+    .right-panel {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(10,10,12,0.95);
+    }
+
+    .card {
+      max-width: 420px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .card-header h3 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-header p {
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .input-box {
+      position: relative;
+    }
+
+    .input-box input {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      padding: 1.1rem 1.2rem 1.1rem 3.8rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .input-box input:focus {
+      border-color: var(--main-color);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      left: 1rem;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 1.2rem;
+      height: 1.2rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.82);
+      font-size: 0.92rem;
+    }
+
+    .checkbox-wrap input {
+      accent-color: var(--main-color);
+    }
+
+    .forgot-link {
+      color: var(--main-color);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 1.05rem;
+      border-radius: 18px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--main-color);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px rgba(69,255,100,0.4);
+    }
+    
+    .form-group.error .input-box {
+      animation: shake 0.5s ease-in-out;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: rgba(255,255,255,0.65);
+      margin: 2rem 0 1.6rem;
+      font-size: 0.92rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      background: rgba(255,255,255,0.06);
+      transition: background 0.2s ease;
+    }
+
+    .social-btn.google { background: rgba(255,255,255,0.12); }
+    .social-btn.facebook { background: rgba(31, 71, 156, 0.18); }
+
+    .social-btn:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 2rem;
+      color: rgba(255,255,255,0.8);
+      font-size: 0.95rem;
+    }
+
+    .bottom-text a {
+      color: var(--main-color);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1050px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .left-panel,
+      .right-panel {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 1.2rem;
+      }
+
+      .left-panel,
+      .right-panel {
+        border-radius: 24px;
+        padding: 1.5rem;
+      }
+
+      .hero-copy h2 {
+        font-size: 2.6rem;
+      }
+
+      .card {
+        padding: 0 0.4rem;
+      }
+    }
+
+    .page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .loader-box {
+      text-align: center;
+      color: #fff;
+    }
+
+    .loader-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255,255,255,0.1);
+      border-top: 4px solid var(--main-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loader-text span {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--main-color);
+    }
+
+    .loader-text p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+    }
+  </style>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="page-loader">
+  <div class="loader-box">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">
+      <span>LOGIN</span>
+      <p>Loading your training zone...</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <div class="page">
+    <div class="left-panel">
+      <div class="logo-block">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 13V8a2 2 0 0 1 2-2h1V5a1 1 0 0 1 2 0v1h2V5a1 1 0 0 1 2 0v1h1a2 2 0 0 1 2 2v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M4 13h16v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>PRIME-FITNESS</h1>
+          <p>GYM & FITNESS</p>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h2>Discipline <span class="accent">Today</span> Strength <span>Tomorrow</span></h2>
+        <p>Power your training with our expert-led fitness app, designed for athletes and anyone who wants to stay in peak shape.</p>
+      </div>
+
+      <div class="info-list">
+        <div class="info-item"><span class="info-dot"></span> Expert Trainers</div>
+        <div class="info-item"><span class="info-dot"></span> Personalized Workouts</div>
+        <div class="info-item"><span class="info-dot"></span> Nutrition Guidance</div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3>Welcome Back! <span>👋</span></h3>
+          <p>Login to continue your fitness journey</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <div class="input-box">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 6.5C4 5.12 5.12 4 6.5 4h11c1.38 0 2.5 1.12 2.5 2.5v11c0 1.38-1.12 2.5-2.5 2.5h-11C5.12 20 4 18.88 4 17.5v-11Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M4 7.5l8 5 8-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+              </span>
+              <input id="email" type="email" required placeholder="Enter your email" autocomplete="off" autocorrect="off" autocapitalize="off" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-box">
+              <span class="input-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17 11H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+              </span>
+              <input id="password" type="password" required minlength="6" placeholder="Enter your password" autocomplete="off" autocorrect="off" autocapitalize="off" />
+            </div>
+          </div>
+
+          <div class="row-between">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="remember" />
+              Remember Me
+            </label>
+            <a class="forgot-link" href="#" onclick="resetPassword()">Forgot Password?</a>
+          </div>
+
+          <button class="primary-btn" type="submit">LOGIN</button>
+        </form>
+
+        <div class="divider">OR LOGIN WITH</div>
+
+        <div class="social-grid">
+          <a class="social-btn google" href="#">
+            <svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22.5 12.27c0-.82-.07-1.61-.2-2.38H12.5v4.52h5.85c-.25 1.36-1.03 2.52-2.2 3.3v2.74h3.56c2.08-1.92 3.29-4.74 3.29-8.18Z" fill="#4285F4"/>
+              <path d="M12.5 22c2.97 0 5.46-.98 7.28-2.66l-3.56-2.74c-.99.66-2.25 1.04-3.72 1.04-2.86 0-5.29-1.93-6.15-4.52H2.54v2.84C4.36 19.8 8.13 22 12.5 22Z" fill="#34A853"/>
+              <path d="M6.35 13.08A7.46 7.46 0 0 1 6 12c0-.4.05-.8.12-1.18V8a7.99 7.99 0 0 1 6.24-3.1c1.64 0 3.12.56 4.28 1.48l3.2-3.2C18.95 2.35 15.93 1 12.5 1 7.13 1 2.64 4.2.54 8.84l3.81 2.94Z" fill="#FBBC05"/>
+              <path d="M12.5 4.96c1.62 0 3.09.56 4.25 1.66l3.19-3.19C17.93 1.57 15.48.5 12.5.5 8.13.5 4.36 2.7 2.54 6.16l3.81 2.94C7.21 8.9 9.64 6.96 12.5 6.96Z" fill="#EA4335"/>
+            </svg>
+            Google
+          </a>
+          <a class="social-btn facebook" href="#">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13.5 22V13.18h3.4l.5-3.84h-3.9V6.57c0-1.11.31-1.86 1.92-1.86h2.05V1.16A28.32 28.32 0 0 0 15.14 1C11.89 1 9.75 3.04 9.75 6.42v2.92H6.5v3.84h3.25V22h4.25Z"/>
+            </svg>
+            Facebook
+          </a>
+        </div>
+
+        <p class="bottom-text">Don't have an account? <a href="signup.html">Sign Up</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+  setTimeout(function() {
+    var loader = document.querySelector('.page-loader');
+    if (loader) loader.style.display = 'none';
+  }, 2000);
+});
+
+    // Form validation and login logic
+    const loginForm = document.getElementById('loginForm');
+    const inputs = loginForm.querySelectorAll('input[required]');
+    
+    function showError(input, message) {
+      const formGroup = input.closest('.form-group');
+      formGroup.classList.add('error');
+      input.style.borderColor = '#ff4444';
+      input.focus();
+    }
+    
+    function clearErrors() {
+      document.querySelectorAll('.form-group.error').forEach(el => el.classList.remove('error'));
+      inputs.forEach(input => input.style.borderColor = '');
+    }
+    
+    function validateEmail(email) {
+      const re = /^\\S+@\\S+\\.\\S+$/;
+      return re.test(email);
+    }
+    
+    loginForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      clearErrors();
+      
+      let isValid = true;
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const remember = document.getElementById('remember').checked;
+      
+      if (!email || !validateEmail(email)) {
+        showError(document.getElementById('email'), 'Valid email is required');
+        isValid = false;
+      }
+      
+      if (!password || password.length < 6) {
+        showError(document.getElementById('password'), 'Password must be at least 6 characters');
+        isValid = false;
+      }
+      
+      if (isValid) {
+        // Mock auth - check localStorage users
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+          const token = 'mock_jwt_' + Date.now();
+          localStorage.setItem('token', token);
+          if (remember) {
+            localStorage.setItem('rememberMe', JSON.stringify({email, token}));
+          }
+          alert('Login successful! Redirecting to home...');
+          window.location.href = '../index.html';
+        } else {
+          alert('Invalid email or password. Try signup first!');
+          document.getElementById('email').focus();
+        }
+      }
+    });
+    
+    function resetPassword() {
+      alert('Password reset link sent to your email!');
+    }
+  </script>
+</body>
+</html>
